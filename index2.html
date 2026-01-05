@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ankit Kumar | Full Stack Developer & Interaction Designer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --primary: #38bdf8; /* Sky Blue */
+            --secondary: #818cf8; /* Indigo */
+            --accent: #2dd4bf; /* Teal */
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        ul { list-style: none; }
+
+        /* --- Utility Classes --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(56, 189, 248, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(56, 189, 248, 0.5);
+        }
+
+        .btn-outline {
+            border: 2px solid var(--secondary);
+            color: var(--secondary);
+        }
+
+        .btn-outline:hover {
+            background: var(--secondary);
+            color: #fff;
+        }
+
+        /* --- Header --- */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 0;
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* --- Hero Section --- */
+        #hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding-top: 80px;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 800px;
+            z-index: 2;
+        }
+
+        .hero-subtitle {
+            color: var(--accent);
+            font-weight: 600;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-desc {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* --- About & Education --- */
+        #about { padding: 100px 0; }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .info-card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid var(--glass-border);
+        }
+
+        .edu-item {
+            margin-top: 20px;
+            padding-left: 20px;
+            border-left: 3px solid var(--secondary);
+        }
+        
+        .edu-item h4 { color: var(--text-main); font-size: 1.1rem; }
+        .edu-item p { color: var(--text-muted); font-size: 0.9rem; margin-top: 5px; }
+
+        /* --- Skills --- */
+        #skills { padding: 80px 0; background: rgba(30, 41, 59, 0.3); }
+
+        .skills-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .skill-category h3 {
+            margin-bottom: 15px;
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .tag {
+            background: rgba(56, 189, 248, 0.1);
+            color: var(--primary);
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            transition: 0.3s;
+        }
+
+        .tag:hover {
+            background: var(--primary);
+            color: #000;
+            transform: translateY(-3px);
+        }
+
+        /* --- Projects --- */
+        #projects { padding: 100px 0; }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 25px;
+            border: 1px solid var(--glass-border);
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--secondary);
+        }
+
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .folder-icon { font-size: 2rem; color: var(--primary); }
+        
+        .project-links a {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            margin-left: 15px;
+        }
+        .project-links a:hover { color: var(--text-main); }
+
+        .project-title { font-size: 1.4rem; margin-bottom: 10px; }
+        
+        .project-desc {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            min-height: 60px;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-size: 0.8rem;
+            color: var(--secondary);
+            font-family: 'Space Grotesk', monospace;
+        }
+
+        /* --- Contact --- */
+        #contact { padding: 100px 0; text-align: center; }
+
+        .contact-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-btn-group {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--glass-border);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2.5rem; }
+            .about-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; } /* Simplified for demo */
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">Ankit Kumar<span style="color:var(--primary)">.</span></div>
+                <ul class="nav-links">
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="hero">
+        <div class="container hero-content">
+            <span class="hero-subtitle">HELLO, I'M</span>
+            <h1 class="hero-title">An Interaction Designer & <br> Full Stack Developer</h1>
+            <p class="hero-desc">
+                I translate user needs and business objectives into innovative design. Passionate about building scalable systems with modern technologies.
+            </p>
+            <div style="margin-top: 30px;">
+                <a href="#projects" class="btn btn-primary">View Projects</a>
+                <a href="#contact" class="btn btn-outline" style="margin-left: 15px;">Contact Me</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-grid">
+                <div class="info-card">
+                    <h3>Who I Am</h3>
+                    <p style="color: var(--text-muted); margin-top: 20px;">
+                        I am an excellent analytical and conceptual thinker with a passion for making complex transactional systems intuitive and valuable. I specialize in architecting scalable applications and optimizing performance.
+                    </p>
+                    <div style="margin-top: 20px;">
+                        <p><i class="fas fa-map-marker-alt" style="color:var(--primary)"></i> &nbsp; Bhubaneswar, India</p>
+                        <p style="margin-top:10px;">
+                            <i class="fas fa-envelope" style="color:var(--primary)"></i> &nbsp; 
+                            <a href="mailto:ankit94717218@gmail.com">ankit94717218@gmail.com</a>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <h3>Education</h3>
+                    <div class="edu-item">
+                        <h4>B.Tech in Computer Science & IT</h4>
+                        <p>ITER, Siksha O Anusandhan</p>
+                        <p>Sep 2023 - June 2027</p>
+                        <p style="color: var(--accent); margin-top:5px;">GPA: 7.5 / 10</p>
+                    </div>
+                    <div class="edu-item" style="margin-top: 20px;">
+                        <h4>Coursework</h4>
+                        <p>Data Structures, Analysis & Design of Algorithms, Object Oriented Programming</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <div class="container">
+            <h2 class="section-title">Tech Stack</h2>
+            <div class="skills-wrapper">
+                
+                <div class="skill-category">
+                    <h3>Languages & Core</h3>
+                    <div class="skill-tags">
+                        <span class="tag">Java</span>
+                        <span class="tag">JavaScript</span>
+                        <span class="tag">TypeScript</span>
+                        <span class="tag">SQL</span>
+                        <span class="tag">DSA</span>
+                        <span class="tag">OOP</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>Frontend</h3>
+                    <div class="skill-tags">
+                        <span class="tag">React.js</span>
+                        <span class="tag">Next.js</span>
+                        <span class="tag">Tailwind CSS</span>
+                        <span class="tag">Redux</span>
+                       
+                </div>
+
+                <div class="skill-category">
+                    <h3>Backend & Database</h3>
+                    <div class="skill-tags">
+                        <span class="tag">Node.js</span>
+                        <span class="tag">Express</span>
+                        <span class="tag">Socket.io</span>
+                        <span class="tag">WebRTC</span>
+                        <span class="tag">PostgreSQL</span>
+                        <span class="tag">MongoDB</span>
+                        <span class="tag">Redis</span>
+                        <span class="tag">Prisma</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>DevOps & Tools</h3>
+                    <div class="skill-tags">
+                        <span class="tag">AWS</span>
+                        <span class="tag">Docker</span>
+                        <span class="tag">Kubernetes</span>
+                        <span class="tag">Git/GitHub</span>
+                        <span class="tag">GraphQL</span>
+                        
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <div class="container">
+            <h2 class="section-title">Featured Projects</h2>
+            <div class="projects-grid">
+                
+                <div class="project-card">
+                    <div class="project-header">
+                        <i class="fas fa-comments folder-icon"></i>
+                        <div class="project-links">
+                            <a href="https://github.com/ankit947172/chat-app"><i class="fab fa-github"></i></a>
+                            <a href="#"><i class="fas fa-external-link-alt"></i></a>
+                        </div>
+                    </div>
+                    <h3 class="project-title">Real-time Chat App</h3>
+                    <p class="project-desc">
+                        Scalable chat application with real-time messaging syncing across devices. Implemented JWT auth, Zod validation, and debouncing.
+                    </p>
+                    <div class="project-tech">
+                        <span>React</span>
+                        <span>Node.js</span>
+                        <span>Socket.io</span>
+                        <span>Redis</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <i class="fas fa-lightbulb folder-icon"></i>
+                        <div class="project-links">
+                            <a href="https://github.com/ankit947172/ProHelperr"><i class="fab fa-github"></i></a>
+                            <a href="#"><i class="fas fa-external-link-alt"></i></a>
+                        </div>
+                    </div>
+                    <h3 class="project-title">PRO-HELPER</h3>
+                    <p class="project-desc">
+                        A platform that suggests personalized project ideas based on difficulty level, target group, and tech niche using AI.
+                    </p>
+                    <div class="project-tech">
+                        <span>Next.js</span>
+                        <span>Tailwind</span>
+                        <span>GeminiAPI</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <i class="fas fa-pen-fancy folder-icon"></i>
+                        <div class="project-links">
+                            <a href="https://github.com/ankit947172/writeFlow"><i class="fab fa-github"></i></a>
+                            <a href="#"><i class="fas fa-external-link-alt"></i></a>
+                        </div>
+                    </div>
+                    <h3 class="project-title">Writeflow</h3>
+                    <p class="project-desc">
+                        AI-powered SEO content generator. Helps users generate optimized content structures efficiently.
+                    </p>
+                    <div class="project-tech">
+                        <span>Next.js</span>
+                        <span>Gemini API</span>
+                        <span>Tailwind</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <i class="fas fa-quote-right folder-icon"></i>
+                        <div class="project-links">
+                            <a href="https://github.com/ankit947172/ECHOWORDS"><i class="fab fa-github"></i></a>
+                            <a href="#"><i class="fas fa-external-link-alt"></i></a>
+                        </div>
+                    </div>
+                    <h3 class="project-title">EchoWords</h3>
+                    <p class="project-desc">
+                        A full-stack thought-sharing application (max 60 words) to share concise ideas.
+                    </p>
+                    <div class="project-tech">
+                        <span>Next.js</span>
+                        <span>Prisma</span>
+                        <span>PostgreSQL</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="container contact-content">
+            <h2 class="section-title">Get In Touch</h2>
+            <p style="font-size: 1.1rem; color: var(--text-muted);">
+                I am currently looking for new opportunities. Whether you have a question or just want to say hi, my inbox is always open!
+            </p>
+            <div class="contact-btn-group">
+                <a href="mailto:ankit94717218@gmail.com" class="btn btn-primary">
+                    <i class="fas fa-envelope"></i> Say Hello
+                </a>
+                
+                <a href="https://www.linkedin.com/in/ankit-kumar-0b1b462b0/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+                    <i class="fab fa-linkedin"></i> LinkedIn
+                </a>
+                
+                <a href="https://github.com/ankit947172" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+                    <i class="fab fa-github"></i> GitHub
+                </a>
+            </div>
+            <p style="margin-top: 30px; font-size: 0.9rem; color: var(--text-muted);">
+                <i class="fas fa-phone"></i> +91 8092871705
+            </p>
+        </div>
+    </section>
+
+    <footer>
+        <p>Designed & Built by Ankit Kumar &copy; 2026</p>
+    </footer>
+
+    <script>
+        // Simple scroll reveal animation
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.info-card, .project-card, .skill-category').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'all 0.6s ease-out';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
